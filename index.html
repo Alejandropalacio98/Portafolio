@@ -1,0 +1,63 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Alejandro Palacio | Portafolio de datos</title>
+<style>
+:root{--bg:#FAFAF8;--ink:#1A222B;--mute:#5D6873;--line:#DADFE4;--acc:#1F5FBF;--chip:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181D;--ink:#E7EAED;--mute:#A0AAB4;--line:#2E353C;--acc:#6EA2F5;--chip:#1C2127;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14181D;--ink:#E7EAED;--mute:#A0AAB4;--line:#2E353C;--acc:#6EA2F5;--chip:#1C2127;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Charter,"Iowan Old Style","Palatino Linotype",Georgia,serif}
+main{max-width:820px;margin:0 auto;padding:44px 22px 70px}
+h1{font:700 clamp(28px,5vw,40px)/1.15 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 14px;letter-spacing:-.01em}
+h2{font:650 21px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:46px 0 10px}
+p{margin:0 0 14px;max-width:68ch}.who{color:var(--mute);font:15px/1.5 system-ui,sans-serif;margin-bottom:26px}
+.ctl{font:14px/1.3 system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:22px 0 10px}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.grp>span{color:var(--mute);margin-right:2px}
+button,select{font:inherit;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:6px 11px;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--ink);font-weight:600}button:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.box{position:relative;height:380px;margin-top:6px}.note{color:var(--mute);font:13.5px/1.5 system-ui,sans-serif;max-width:70ch}
+ul{padding-left:20px;max-width:68ch}li{margin-bottom:6px}a{color:var(--acc)}
+footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);font:15px/1.6 system-ui,sans-serif;color:var(--mute)}
+</style></head><body><main>
+<p class="who">Alejandro Palacio Rodríguez · Bogotá, Colombia</p>
+<h1>¿Cuánto petróleo y gas produce Colombia, y cómo se compara con la región?</h1>
+<p>Soy ingeniero de petróleos y me muevo hacia el análisis de datos. Este es un ejercicio corto con datos públicos de producción de seis países de América Latina. Puedes elegir países, cambiar entre petróleo y gas, y ver la producción total o comparada contra el nivel de 2019.</p>
+<div class="ctl" role="group" aria-label="Controles del gráfico">
+<div class="grp"><span>Recurso</span><button data-m="oil" aria-pressed="true">Petróleo</button><button data-m="gas" aria-pressed="false">Gas</button></div>
+<div class="grp"><span>Ver</span><button data-v="abs" aria-pressed="true">TWh por año</button><button data-v="idx" aria-pressed="false">Índice (2019 = 100)</button></div>
+<div class="grp"><span>Desde</span><select id="from" aria-label="Año inicial"></select></div></div>
+<div class="ctl" id="chips" role="group" aria-label="Países"></div>
+<div class="box"><canvas id="c" role="img" aria-label="Gráfico de líneas de producción por país"></canvas></div>
+<p class="note">Fuente: Our World in Data, conjunto de datos de energía (licencia CC BY), construido sobre el Energy Institute Statistical Review. La producción está en TWh, una medida de energía, no en barriles. Datos de 1980 a 2024.</p>
+<h2>Qué encontré</h2>
+<p>El pico de producción de petróleo de Colombia fue en 2013, con 619 TWh. En 2024 produjo 475 TWh, un 23% menos que ese máximo.</p><p>En 2020 la producción cayó 12% frente a 2019. Desde entonces no volvió a ese nivel: en 2024 sigue 13% por debajo de 2019. Cambia el modo del gráfico a índice (2019 = 100) para verlo contra otros países.</p><p>Entre los seis países, Argentina fue el que mejor quedó entre 2019 y 2024 (+73%) y Perú el que más cayó (-15%). En gas, Colombia tuvo su máximo en 2013 y en 2024 produjo 16% menos.</p>
+<h2>Cómo lo trabajé</h2>
+<ul><li>Descargué el archivo público (más de 23.000 filas) y me quedé con seis países, de 1980 a 2024.</li>
+<li>Revisé que no hubiera datos faltantes en esos años. Dejé fuera 2025, porque está incompleto, y a Ecuador, porque no reporta gas desde 2017.</li>
+<li>Calculé las variaciones contra el máximo histórico y contra 2019, el último año antes de la pandemia.</li>
+<li>Limpieza en Python (pandas) y gráfico con Chart.js.</li></ul>
+<h2>Límites</h2>
+<p>No incluí precios, inversión ni reservas, así que no explico por qué cambió la producción, solo cómo cambió. Un siguiente paso sería cruzar estos datos con el precio del crudo.</p>
+<footer>Escríbeme: <a href="mailto:Alejandropalacior@hotmail.com">Alejandropalacior@hotmail.com</a> · <a href="https://www.linkedin.com/in/alejandropalacior" target="_blank" rel="noopener">LinkedIn</a></footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+var D={"Colombia":{"oil":[79.1,84.4,88.9,95.4,104.9,110.7,186.7,236.8,232.5,248.4,271.8,262.6,270.6,279.5,280.5,360.7,388.0,405.2,470.0,508.3,422.0,370.0,354.1,331.4,324.5,322.3,323.1,325.3,361.0,410.8,481.4,560.6,579.9,618.6,606.7,616.0,544.1,523.1,530.1,542.6,479.8,451.1,462.1,477.3,474.6],"gas":[27.8,30.5,32.5,35.7,36.3,37.1,36.1,38.1,36.7,37.1,39.2,38.9,39.8,39.0,40.2,42.1,45.5,56.7,64.9,56.9,57.4,59.4,60.0,57.5,61.3,64.5,67.6,72.6,87.2,101.1,108.4,105.5,115.3,132.2,123.3,116.1,119.9,117.5,123.8,126.2,124.5,125.7,124.3,120.6,111.0]},"Brasil":{"oil":[114.9,134.2,163.5,207.4,290.2,342.7,360.4,358.5,350.3,374.2,396.9,392.3,398.2,406.4,421.5,436.2,494.7,530.3,612.7,691.9,780.2,816.7,914.2,948.0,940.9,1034.9,1093.6,1109.1,1152.8,1232.6,1298.4,1326.1,1306.8,1281.1,1424.1,1537.4,1589.9,1658.9,1635.2,1758.4,1853.2,1824.9,1898.2,2135.0,2117.6],"gas":[10.2,9.1,13.0,17.6,20.5,25.7,30.0,33.5,33.7,34.5,31.5,32.7,37.0,43.4,47.4,52.3,57.2,62.2,65.2,76.5,77.1,78.7,95.1,103.3,113.7,112.4,114.8,115.6,143.8,122.8,150.2,172.3,198.3,219.5,233.5,238.0,241.2,271.8,251.6,257.5,242.4,243.3,230.0,234.2,228.4]},"México":{"oil":[1246.6,1488.6,1756.3,1711.1,1724.9,1696.3,1591.9,1663.5,1659.5,1663.8,1688.3,1777.3,1779.8,1782.6,1793.0,1747.0,1888.2,1972.7,2017.5,1924.7,1980.8,2045.3,2068.1,2188.8,2210.2,2168.9,2123.0,2003.0,1824.7,1705.7,1693.3,1680.8,1673.1,1649.7,1594.4,1483.0,1411.3,1273.2,1189.6,1103.9,1105.5,1121.6,1135.5,1192.5,1120.8],"gas":[251.2,270.6,288.5,291.0,286.2,277.6,246.6,250.7,253.9,243.8,263.9,267.6,259.4,277.8,292.2,291.9,308.1,311.1,329.3,342.4,333.8,331.4,337.3,348.4,370.3,443.1,484.5,468.6,472.3,525.8,511.8,521.0,508.5,524.9,513.0,479.5,459.3,419.1,397.8,385.9,361.2,343.4,361.1,385.3,357.6]},"Venezuela":{"oil":[1364.7,1321.3,1193.2,1131.2,1135.1,1064.2,1150.7,1165.9,1223.4,1228.8,1370.0,1527.3,1530.4,1583.3,1680.3,1806.4,1921.0,1994.8,2067.4,1849.9,1864.1,1896.1,1775.9,1715.2,1979.0,1970.2,1990.4,1927.5,1928.8,1812.7,1696.1,1645.7,1620.3,1602.4,1610.9,1716.8,1541.6,1321.5,989.6,622.6,400.6,393.7,431.6,503.1,576.0],"gas":[164.3,165.2,176.3,173.6,192.0,192.3,211.7,206.3,211.2,216.9,243.8,243.1,240.0,259.0,273.9,305.3,330.0,342.2,358.9,304.3,310.0,328.5,315.4,280.0,315.3,304.4,349.4,372.5,334.2,318.0,304.5,302.4,319.0,305.9,317.9,360.6,372.4,386.1,316.2,255.8,215.6,280.6,290.6,296.8,317.3]},"Perú":{"oil":[119.1,117.6,118.9,103.9,112.5,114.9,108.2,99.8,86.5,79.6,78.7,70.1,70.8,77.1,77.7,74.4,73.5,72.6,70.1,64.1,60.0,58.6,57.0,55.0,54.5,61.9,64.4,63.8,66.3,80.2,84.6,81.0,79.8,85.1,87.7,76.0,68.0,66.2,68.1,71.0,63.6,61.7,62.7,59.9,60.7],"gas":[6.4,7.3,7.7,5.0,6.8,5.3,5.6,5.6,5.3,4.5,4.3,4.0,3.6,3.8,4.0,3.9,3.9,2.3,3.9,4.0,3.3,3.6,4.3,5.0,8.3,14.6,17.1,25.8,35.0,35.9,73.1,114.8,119.6,124.0,131.3,126.6,140.2,130.1,128.1,135.0,132.1,124.3,149.6,154.2,159.6]},"Argentina":{"oil":[293.9,299.3,297.4,298.5,292.4,281.0,266.0,262.5,275.9,281.8,295.8,301.0,337.7,361.3,401.4,435.6,474.7,504.6,512.0,484.8,480.9,510.9,503.3,501.2,477.1,457.9,458.6,444.4,439.7,395.9,387.0,362.7,358.7,351.1,346.4,349.4,333.0,317.0,320.5,393.4,392.3,437.0,527.5,595.3,682.0],"gas":[81.6,85.0,95.2,127.8,131.1,135.1,150.8,147.3,174.7,184.7,173.5,193.8,195.4,209.3,216.6,243.2,281.3,266.3,287.8,336.2,363.8,361.2,351.2,399.1,436.5,443.8,448.3,436.0,428.5,403.0,390.0,377.2,366.9,345.6,344.9,354.9,372.8,371.5,394.2,416.2,382.9,386.1,416.5,415.9,441.1]}},COL={"Colombia":"#1F5FBF","Brasil":"#5B8C2A","México":"#8A6D3B","Venezuela":"#B5473A","Perú":"#7B5EA7","Argentina":"#3E9B8F"},Y=[];for(var y=1980;y<=2024;y++)Y.push(y);
+var st={m:"oil",v:"abs",from:1980,on:{"Colombia":1,"México":1,"Venezuela":1,"Brasil":0,"Perú":0,"Argentina":0}},ch;
+var sel=document.getElementById("from");[1980,1990,2000,2010,2015].forEach(function(y){var o=document.createElement("option");o.value=y;o.textContent=y;sel.appendChild(o)});
+var chips=document.getElementById("chips");Object.keys(D).forEach(function(k){var b=document.createElement("button");b.setAttribute("aria-pressed",st.on[k]?"true":"false");b.innerHTML='<span class="dot" style="background:'+COL[k]+'"></span>'+k;b.onclick=function(){if(k==="Colombia")return;st.on[k]=st.on[k]?0:1;b.setAttribute("aria-pressed",st.on[k]?"true":"false");draw()};chips.appendChild(b)});
+function pick(a,key,val){document.querySelectorAll("[data-"+a+"]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset[a]===val?"true":"false")});st[key]=val;draw()}
+document.querySelectorAll("[data-m]").forEach(function(b){b.onclick=function(){pick("m","m",b.dataset.m)}});
+document.querySelectorAll("[data-v]").forEach(function(b){b.onclick=function(){pick("v","v",b.dataset.v)}});
+sel.onchange=function(){st.from=+sel.value;draw()};
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+function draw(){var i0=Y.indexOf(st.from),labels=Y.slice(i0),ds=[];
+Object.keys(D).forEach(function(k){if(!st.on[k])return;var s=D[k][st.m],b=s[Y.indexOf(2019)];
+var data=s.slice(i0).map(function(v){return st.v==="idx"?+(v/b*100).toFixed(1):v});
+ds.push({label:k,data:data,borderColor:COL[k],backgroundColor:COL[k],borderWidth:k==="Colombia"?3.5:1.8,pointRadius:0,pointHoverRadius:4,tension:0})});
+var t=css("--mute"),g=css("--line"),u=st.v==="idx"?"índice":"TWh";
+if(ch)ch.destroy();
+ch=new Chart(document.getElementById("c"),{type:"line",data:{labels:labels,datasets:ds},options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:"index",intersect:false},
+plugins:{legend:{display:false},tooltip:{itemSort:function(a,b){return b.parsed.y-a.parsed.y},callbacks:{label:function(c){return c.dataset.label+": "+c.parsed.y.toLocaleString("es-CO")+" "+u}}}},
+scales:{x:{ticks:{color:t,maxTicksLimit:9},grid:{display:false}},y:{beginAtZero:st.v==="abs",title:{display:true,text:st.v==="idx"?"2019 = 100":"TWh",color:t},ticks:{color:t},grid:{color:g}}}}})}
+draw();try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw)}catch(e){}
+</script></body></html>
